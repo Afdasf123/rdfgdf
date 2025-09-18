@@ -1,0 +1,36 @@
+# Main configuration for Autotrader
+# IMPORTANT: This file contains sensitive information and MUST NOT be committed to version control.
+
+binance:
+  username: "your_binance_username"
+  password: "your_binance_password"
+  # 2fa_secret: "YOUR_BINANCE_2FA_SECRET" # For future TOTP automation
+
+imap:
+  server: "imap.protonmail.com" # Example for ProtonMail Bridge
+  port: 993
+  username: "your_email_username"
+  password: "your_email_password"
+  sender_whitelist:
+    - "noreply@yourbank.com"
+    - "payments@anotherbank.com"
+  # Regex to parse payment details from email body. Adjust to your bank's format.
+  payment_regex:
+    amount: 'Amount:.*?(\d+\.\d{2})'
+    reference: 'Ref:\s*(\w+)'
+
+captcha_solver:
+  api_key: "YOUR_2CAPTCHA_API_KEY"
+
+trading_strategy:
+  min_trade_count: 100
+  min_completion_rate: 98.0
+  usdt_liquidity_threshold_sell: 500    # Min USDT to hold before considering selling
+  rsd_liquidity_threshold_buy: 100000 # Min RSD to hold before considering buying
+  target_profit_margin: 0.01          # Target 1% profit margin on trades
+
+system:
+  scrape_interval_seconds: 60
+  payment_check_interval_seconds: 45
+  trade_check_interval_seconds: 30
+  log_level: "INFO"

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Bank A",
+    "processing_time_minutes": {
+      "min": 5,
+      "max": 30
+    },
+    "supported_currencies": ["RSD", "EUR"],
+    "sender_email": "noreply@yourbank.com"
+  },
+  {
+    "name": "Bank B",
+    "processing_time_minutes": {
+      "min": 10,
+      "max": 60
+    },
+    "supported_currencies": ["RSD"],
+    "sender_email": "payments@anotherbank.com"
+  }
+]
